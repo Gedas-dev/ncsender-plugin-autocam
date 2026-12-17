@@ -1,0 +1,16 @@
+{
+  "id": "com.autocam.stepcam",
+  "name": "AutoCAM",
+  "author": "Gedas-dev",
+  "description": "STEP file to G-code inside ncSender (automatic CAM): open a part, pick the side that faces up, and AutoCAM finds the pockets, holes and outline, checks which tools are loaded in ncSender, and plans facing, roughing, rest machining, finishing and drilling, in one or two setups. Loads the program straight into ncSender.",
+  "category": "gcode-generator",
+  "version": "1.3.0",
+  "iconUrl": "https://raw.githubusercontent.com/Gedas-dev/ncsender-plugin-autocam/main/logo.png",
+  "repository": "https://github.com/Gedas-dev/ncsender-plugin-autocam",
+  "releaseUrl": "https://github.com/Gedas-dev/ncsender-plugin-autocam/releases",
+  "minAppVersion": "2.0.225",
+  "platforms": {
+    "v2": "2.0.225",
+    "pro-v2": "2.0.316"
+  }
+}

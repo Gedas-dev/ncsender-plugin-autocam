@@ -1,0 +1,13 @@
+{
+  "name": "ncsender-plugin-autocam",
+  "private": true,
+  "description": "Tests for the AutoCAM plugin for ncSender. The plugin itself needs no build.",
+  "scripts": {
+    "test": "node tests/autocam.test.cjs",
+    "test:window": "node tests/window.test.cjs",
+    "demo": "node tests/make-demo.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}

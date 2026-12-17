@@ -41,18 +41,15 @@
   #ac-root .ac-stepbtn.ac-on { background: color-mix(in srgb, var(--ac-accent) 12%, transparent); }
   #ac-root .ac-stepbtn.ac-on i { border-color: var(--ac-accent); color: var(--ac-accent); }
   #ac-root .ac-stepbtn.ac-done i { background: var(--ac-accent); border-color: var(--ac-accent); color: #fff; }
-  #ac-root .ac-btn { border: 1px solid var(--ac-line); background: var(--ac-bg); color: var(--ac-text); border-radius: 8px; padding: 8px 14px;
-    font: inherit; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; justify-content: center; }
+  /* The one size for every button, the same in all of the owner's plugins. */
+  #ac-root .ac-btn { border: 1px solid var(--ac-line); background: var(--ac-bg); color: var(--ac-text); border-radius: 8px; padding: 10px 16px; font: inherit; font-size: .92rem; font-weight: 600; line-height: 1.5; cursor: pointer; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 6px; justify-content: center; }
   #ac-root .ac-btn:disabled { opacity: .45; cursor: default; }
   #ac-root .ac-btn.ac-primary { background: var(--ac-accent); border-color: var(--ac-accent); color: #fff; }
-  #ac-root .ac-btn.ac-small { padding: 4px 10px; font-size: calc(12 * var(--ac-u)); }
   #ac-root .ac-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
   #ac-root .ac-head { display: flex; align-items: flex-start; gap: 10px; padding: 16px 20px 10px; }
   #ac-root .ac-head h1 { margin: 0; font-size: calc(20 * var(--ac-u)); font-weight: 600; }
   #ac-root .ac-head p { margin: 4px 0 0; color: var(--ac-text2); }
-  #ac-root .ac-iconbtn { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--ac-line); display: inline-flex; align-items: center; justify-content: center;
-    color: var(--ac-text2); cursor: pointer; flex: none; transition: background-color .12s, border-color .12s, color .12s; }
-  #ac-root .ac-iconbtn:hover { border-color: #e5484d; color: #e5484d; background: color-mix(in srgb, #e5484d 10%, transparent); }
   #ac-root .ac-conn { margin-left: auto; align-self: center; font-size: calc(11 * var(--ac-u)); padding: 4px 10px; border-radius: 20px; background: var(--ac-soft); color: var(--ac-text2); white-space: nowrap; }
   #ac-root .ac-conn::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #9ca3af; margin-right: 6px; }
   #ac-root .ac-conn.ac-yes::before { background: var(--ac-ok); }
@@ -221,7 +218,6 @@
   #ac-root .ac-place-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: calc(11.5 * var(--ac-u)); }
   #ac-root .ac-okc { color: var(--ac-ok); }
   #ac-root .ac-wnc { color: var(--ac-warn); }
-  #ac-root .ac-small { padding: 4px 9px; font-size: calc(11.5 * var(--ac-u)); white-space: nowrap; }
   #ac-root .ac-live li { display: flex; gap: 8px; padding: 3px 0; font-size: calc(12 * var(--ac-u)); }
   #ac-root .ac-live li b { width: 14px; flex: none; text-align: center; }
   #ac-root .ac-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--ac-ok); margin-right: 6px; animation: ac-blink 1.5s infinite; }
@@ -230,8 +226,26 @@
     #ac-root.ac-wrap { grid-template-columns: 1fr; height: auto; max-height: 94vh; overflow-y: auto; }
     #ac-root .ac-side { flex-direction: row; flex-wrap: wrap; align-items: center; }
     #ac-root .ac-steps { flex-direction: row; }
+    #ac-root .ac-stepbtn:not(:last-child)::after { display: none; }
     #ac-root .ac-body { grid-template-columns: 1fr; }
     #ac-root .ac-viewer { min-height: 360px; }
+    /* The window scrolls as a whole here: the top bar with Close and the row of buttons stay in view. */
+    #ac-root .ac-head { position: sticky; top: 0; z-index: 6; background: var(--ac-bg); align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--ac-line); }
+    #ac-root .ac-foot { position: sticky; bottom: 0; z-index: 6; background: var(--ac-bg); flex-wrap: wrap; padding: 10px 14px; }
+    #ac-root .ac-foot .ac-status { flex: 1 1 100%; order: -1; white-space: normal; }
+    #ac-root .ac-foot .ac-status:empty { display: none; }
+    #ac-root .ac-foot #ac-next { margin-left: auto; }
+    #ac-root .ac-body { padding: 10px 14px; }
+  }
+  @media (max-width: 600px) {
+    /* The title under it names the step, so the rail shows only the numbers. */
+    #ac-root .ac-head p, #ac-root .ac-stepbtn small, #ac-root .ac-stepbtn span { display: none; }
+    #ac-root .ac-steps { justify-content: flex-end; }
+    #ac-root .ac-stepbtn { grid-template-columns: 22px; padding: 8px; }
+    #ac-root .ac-brand { padding: 2px 6px; }
+    #ac-root .ac-foot .ac-btn { flex: 1 1 auto; padding-left: 10px; padding-right: 10px; }
+    #ac-root .ac-play { flex-wrap: wrap; }
+    #ac-root .ac-play .ac-plabel { min-width: 0; }
   }
 </style>
 
@@ -245,7 +259,7 @@
     <header class="ac-head">
       <div><h1 id="ac-title">Your part</h1><p id="ac-sub"></p></div>
       <span class="ac-conn" id="ac-conn">Checking…</span>
-      <button class="ac-iconbtn" id="ac-close" title="Close AutoCAM" aria-label="Close AutoCAM"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button type="button" class="ac-btn" id="ac-close">Close</button>
     </header>
 
     <div class="ac-body" id="ac-body">
@@ -295,7 +309,7 @@
   function fileUrl(f) { return BASE_URL + '/api/plugins/' + PLUGIN_ID + '/icon?file=' + encodeURIComponent(f) + (VERSION ? '&v=' + encodeURIComponent(VERSION) : ''); }
   function getJson(path) { return fetch(BASE_URL + path, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(path + ': HTTP ' + r.status); return r.json(); }); }
   function fmt(v) { return (Math.round(v * 10) / 10).toString(); }
-  function fmtTime(s) { var m = Math.floor(s / 60); return m >= 60 ? Math.floor(m / 60) + ' h ' + (m % 60) + ' min' : m + ' min ' + Math.round(s % 60) + ' s'; }
+  function fmtTime(s) { s = Math.round(s); var m = Math.floor(s / 60); return m >= 60 ? Math.floor(m / 60) + ' h ' + (m % 60) + ' min' : m + ' min ' + (s % 60) + ' s'; }
 
   var COLORS = ['#3b82f6', '#ef6c35', '#22a06b', '#a855f7', '#d4a017', '#e5484d', '#0ea5b7', '#8b5cf6'];
   var STEPS = [
@@ -334,20 +348,20 @@
   // Operations by key: name when switched off, and the colour of its number in the sequence.
   var OPKEYS = {
     face: ['Face the top', '#64748b'], engrave: ['Engrave', '#db2777'], pocket: ['Pocket', '#22a06b'], profile: ['Cut around', '#e8590c'],
-    rest: ['Clean up corners', '#0ea5b7'], finish: ['Finish walls and corners', '#3b82f6'], spot: ['Spot drill', '#d4a017'], drill: ['Drill holes', '#a855f7']
+    free: ['Cut free', '#b91c1c'], rest: ['Clean up corners', '#0ea5b7'], finish: ['Finish walls and corners', '#3b82f6'], spot: ['Spot drill', '#d4a017'], drill: ['Drill holes', '#a855f7']
   };
   var SIDES = [['+Z', 'Top'], ['-Z', 'Bottom'], ['-Y', 'Front'], ['+Y', 'Back'], ['-X', 'Left'], ['+X', 'Right']];
 
   var cfg = Object.assign({
     up: '+Z', material: 'aluminum', origin: 'front-left', stockXY: 2, stockTop: 1, stockBottom: 1, leave: 0.2, skin: 1, safeZ: 5,
     rampAngle: 3, maxRpm: 24000, minRpm: 0, maxFeed: 2500, tools: {}, setups: '1', split: 0, frame: 6, web: 0.5, slopeStep: 0.5, yaw: 0, loaded: null,
-    zZero: 'top', opTools: {}, opsOff: {}, outside: 'auto', tabs: true, tabHeight: 2, tabWidth: 6
+    zZero: 'top', opTools: {}, opsOff: {}, outside: 'auto', tabs: true, tabHeight: 2, tabWidth: 6, drillPast: 0, autoSetups: false
   }, initialConfig || {});
   if (!AUTOCAM_ORIGINS[cfg.origin]) cfg.origin = 'front-left';
   var state = {
     step: 0, maxStep: 0, machineReady: Promise.resolve(), source: null, fileName: '', up: cfg.up, yaw: cfg.yaw || 0, picked: false, analysis: null, sides: {}, sides2: {}, sideBox: {}, ncTools: [], spindleTool: 0, live: null,
     plans: [], gcodes: [], active: 0, hidden: {}, connected: null, numbering: 'slot',
-    sims: [], uiChecks: [], override: {}, simMode: 'paths', frame: null, playing: null, fw: {}
+    sims: [], uiChecks: [], override: {}, simMode: 'paths', frame: null, playing: null, fw: {}, fwRead: false, zonesRead: false, safeZHeight: null
   };
 
   function setStatus(t) { $('ac-status').textContent = t || ''; }
@@ -776,19 +790,22 @@
   async function readMachine() {
     try {
       var s = await getJson('/api/settings');
+      state.zonesRead = !!s;
+      state.safeZHeight = s && typeof s.safeZHeight === 'number' ? s.safeZHeight : null;
       if (s && s.tool && s.tool.numbering) state.numbering = s.tool.numbering;
       // Keep-out zones in machine coordinates (the ATC rack, set by the tool-changer plugin).
       var zones = (s && s.keepout && s.keepout.zones) || [], k = s && s.advanced && s.advanced.keepoutZone;
       if (!zones.length && k && k.min && k.max) zones = [{ name: 'Keep-out zone', enabled: k.enabled, minX: k.min.x, minY: k.min.y, maxX: k.max.x, maxY: k.max.y }];
       state.keepout = zones.filter(function (z) { return z && z.enabled !== false && z.maxX > z.minX && z.maxY > z.minY; });
-    } catch (e) { /* defaults */ }
+    } catch (e) { state.zonesRead = false; }
     try {
       var fw = await getJson('/api/firmware');
       var st = fw && fw.settings, v = function (k) { return st && st[k] ? parseFloat(st[k].value) : NaN; };
       state.fw = { maxRpm: v('30'), minRpm: v('31'), rateX: v('110'), rateY: v('111'), rateZ: v('112'), travelX: v('130'), travelY: v('131'), travelZ: v('132'),
                    softLimits: v('20'), homeFlags: v('22'), homeDir: v('23') };
+      state.fwRead = state.fw.maxRpm > 0 || state.fw.rateX > 0 || state.fw.travelX > 0;
       fitToFirmware();
-    } catch (e) { /* firmware not read yet */ }
+    } catch (e) { state.fwRead = false; }
   }
 
   /** Keep the user's spindle and feed values, but never past what grblHAL allows ($30, $31, $110, $111). */
@@ -799,6 +816,31 @@
     var xy = Math.min(fw.rateX > 0 ? fw.rateX : Infinity, fw.rateY > 0 ? fw.rateY : Infinity);
     if (xy < Infinity) cfg.maxFeed = Math.min(cfg.maxFeed, Math.round(xy));
     return before !== [cfg.maxRpm, cfg.minRpm, cfg.maxFeed].join();
+  }
+
+  /** The machine was connected, or its settings could not be read, after AutoCAM was opened: read them now and plan with them. */
+  async function watchMachine() {
+    if (state.fwRead && state.zonesRead) return;
+    if (await freshMachine()) setStatus('The machine’s limits were read; the plan uses them now.');
+  }
+
+  /** Read the machine's settings again. When they change what the plan was made with, plan again (true). */
+  async function freshMachine() {
+    var before = JSON.stringify(machineCfg()), read = [state.fwRead, state.zonesRead].join();
+    await readMachine();
+    if (JSON.stringify(machineCfg()) !== before) {
+      var had = state.plans.length > 0;
+      invalidate();
+      if (state.step === 3) goto(2);
+      if (state.step === 2) planSoon();
+      renderAll();
+      return had;
+    }
+    if ([state.fwRead, state.zonesRead].join() !== read) {
+      for (var i = 0; i < state.plans.length; i++) if (state.uiChecks[i] && !state.uiChecks[i].error) state.uiChecks[i] = await machineChecks(i);
+      renderAll();
+    }
+    return false;
   }
 
   function toolKey(list) {
@@ -815,17 +857,19 @@
   }
 
   /** A tool added, removed or measured in ncSender while AutoCAM is open: plan again with the new table. */
-  async function watchTools() {
+  async function watchTools(asked) {
     var tools;
-    try { tools = (await getJson('/api/tools/active') || []).filter(function (t) { return t && t.diameter > 0 && t.toolId > 0; }); } catch (e) { return; }
+    try { tools = (await getJson('/api/tools/active') || []).filter(function (t) { return t && t.diameter > 0 && t.toolId > 0; }); } catch (e) { if (asked) setStatus('Could not read the tool table from ncSender.'); return false; }
     var key = toolKey(tools);
-    if (key === state.toolKey) return;
+    if (key === state.toolKey) { if (asked) setStatus('The tool table has not changed.'); return true; }
     state.ncTools = tools;
     state.toolKey = key;
     invalidate();
+    if (state.step === 3) goto(2);
     if (state.step === 2) planSoon();
     renderAll();
     setStatus('Tool table changed in ncSender; the plan uses the new tools.');
+    return true;
   }
 
   async function pollConnection() {
@@ -841,7 +885,13 @@
   function machineCfg() {
     var fw = state.fw || {}, xy = Math.min(fw.rateX > 0 ? fw.rateX : Infinity, fw.rateY > 0 ? fw.rateY : Infinity);
     return { maxRpm: cfg.maxRpm, minRpm: cfg.minRpm, maxFeed: cfg.maxFeed, maxZFeed: fw.rateZ > 0 ? fw.rateZ : 0,
-             rapidRate: xy < Infinity ? xy : Math.max(cfg.maxFeed, 3000), toolChangeS: 60 };
+             rapidRate: xy < Infinity ? xy : Math.max(cfg.maxFeed, 3000), toolChangeS: 60, topZ: topZ() };
+  }
+
+  /** Machine Z the program lifts to before it moves across: ncSender's own safe height when it can be used, else 5 mm under the top. */
+  function topZ() {
+    var r = axisRange(2), top = r ? r[1] : 0, v = Number(state.safeZHeight);
+    return state.safeZHeight !== null && isFinite(v) && v <= top && v >= top - (r ? (r[1] - r[0]) / 2 : 30) ? v : top - 5;
   }
 
   function camTools() { return window.AutoCAM ? AutoCAM.buildTools(state.ncTools, cfg.tools, cfg.material) : []; }
@@ -854,7 +904,7 @@
     if (twoSetups()) {
       var mills = camTools().filter(function (t) { return t.kind === 'flat'; });
       var big = mills.length ? Math.max.apply(null, mills.map(function (t) { return t.diameter; })) : 6;
-      xy = Math.max(xy, Math.ceil(big + 1) + cfg.frame);
+      xy = Math.max(xy, AutoCAM.slotWidth(big) + cfg.frame);
     }
     return { x0: bb[0] - xy, y0: bb[1] - xy, z0: bb[2] - (twoSetups() ? cfg.stockBottom : 0), x1: bb[3] + xy, y1: bb[4] + xy, z1: bb[5] + cfg.stockTop, margin: xy };
   }
@@ -870,6 +920,8 @@
       var res = L.occt.ReadStepFile(buf, { linearUnit: 'millimeter', linearDeflectionType: 'absolute_value', linearDeflection: 0.01, angularDeflection: 0.1 });
       if (!res.success || !res.meshes.length) throw new Error('No solid geometry in this file.');
       state.fileName = file.name;
+      // Two setups that AutoCAM chose for the last part are not for this one.
+      if (cfg.autoSetups) { cfg.setups = '1'; cfg.autoSetups = false; }
       state.source = res.meshes.map(function (m) {
         return { attributes: { position: { array: m.attributes.position.array }, normal: m.attributes.normal ? { array: m.attributes.normal.array } : undefined },
                  index: { array: m.index.array }, brep_faces: m.brep_faces };
@@ -934,7 +986,7 @@
       if (!best) return;
       var label = SIDES.filter(function (sd) { return sd[0] === best; })[0][1], msg = 'Turned the part: model ' + label.toLowerCase() + ' up, long side along ' + longAxis() + '.';
       // No single side reaches everything, but turning it over does: switch to two setups, turned over about the long axis.
-      if (two && cfg.setups === '1') { cfg.setups = longAxis(); msg += ' Overhangs hide part of it from every side, so it is set to two setups, turned over.'; }
+      if (two && cfg.setups === '1') { cfg.setups = longAxis(); cfg.autoSetups = true; msg += ' Overhangs hide part of it from every side, so it is set to two setups, turned over.'; }
       msg += ' Pick another side if you prefer.';
       if (best !== state.up || longSideYaw(best) !== state.yaw) setUp(best).then(function () { setStatus(msg); });
       else { saveSettings(); setStatus(msg); renderAll(); }
@@ -1131,9 +1183,24 @@
   }
 
   async function loadIntoSender() {
-    // The zero may have moved since the last poll: check the keep-out zones once more with the machine state right now.
+    // Once more right now: no job running, the same tools, the same keep-out zones, the same zero.
+    if (state.loading) return;
+    state.loading = true;
+    try { await sendToSender(); } finally { state.loading = false; }
+  }
+
+  async function sendToSender() {
+    var ss = null;
+    try { ss = await getJson('/api/server-state'); } catch (e) { setStatus('Not loaded: ncSender does not answer. Try again.'); return; }
+    var job = ss && ss.jobLoaded && ss.jobLoaded.status;
+    if (job === 'running' || job === 'paused') { setStatus('Not loaded: a job is running or paused in ncSender.'); return; }
+    var plans = state.plans;
+    if (!(await watchTools())) { setStatus('Not loaded: the tool table could not be read from ncSender. Try again.'); return; }
+    if (state.plans !== plans) return; // the tools changed: it plans again and says so
+    if (await freshMachine()) { setStatus('Not loaded: the machine’s limits have changed, so the plan is made again.'); return; }
+    if (state.plans !== plans || blocked(state.active)) { renderAll(); setStatus('Not loaded: ' + (blocked(state.active) || 'the plan has changed') + '.'); return; }
     if ((state.keepout || []).length) {
-      state.live = await readServerState();
+      state.live = (ss && ss.machineState) || null;
       var ko = keepoutHits(state.active);
       if (ko && ko.hits.length) { setStatus('Not loaded: with the current G54 zero the job goes into the ' + ko.hits[0].zone + '.'); renderAll(); return; }
     }
@@ -1205,6 +1272,13 @@
     renderPlayBar();
   }
 
+  /** Why program i may not leave AutoCAM yet, or ''. */
+  function blocked(i) {
+    var v = verdict(i);
+    return !v ? 'Checking the program first…' : v.keepout ? 'The job goes into the ATC / keep-out zone with this zero'
+      : v.fails > 0 && !state.override[i] ? (state.plans.length > 1 ? 'Setup ' + (i + 1) + ': fix' : 'Fix') + ' the failed checks, or tick “load anyway”' : '';
+  }
+
   function renderFooter() {
     var next = $('ac-next'), two = state.gcodes.length > 1;
     $('ac-back').disabled = state.step === 0;
@@ -1217,16 +1291,20 @@
     $('ac-save').title = 'Saves to File Manager › AutoCAM/' + all.join(' and AutoCAM/');
     $('ac-download').textContent = 'Download';
     $('ac-download').title = 'Downloads ' + name;
+    // A program that may not be loaded may not be saved or downloaded either: it would be loaded from there.
+    var held = state.step === 3 ? state.gcodes.map(function (g, i) { return blocked(i); }) : [];
+    $('ac-save').disabled = !state.gcodes.length || held.some(Boolean);
+    $('ac-download').disabled = !state.gcodes.length || !!held[state.active];
+    if ($('ac-save').disabled) $('ac-save').title = held.filter(Boolean)[0] || '';
+    if ($('ac-download').disabled) $('ac-download').title = held[state.active] || '';
     next.classList.toggle('ac-loadbtn', state.step === 3);
     if (state.step === 0) { next.textContent = 'Next: Stock ›'; next.disabled = !state.analysis; }
     if (state.step === 1) { next.textContent = 'Next: Operations ›'; next.disabled = false; }
     if (state.step === 2) { next.textContent = 'Make toolpaths ›'; next.disabled = !camTools().some(function (t) { return t.kind === 'flat'; }); }
     if (state.step === 3) {
-      var v = verdict(state.active);
       next.innerHTML = '<span class="ac-fname">' + esc(name) + '</span>Load into ncSender';
-      next.disabled = !state.gcodes.length || !v || v.keepout || (v.fails > 0 && !state.override[state.active]);
-      next.title = !v ? 'Checking the program first…' : !v.fails && !v.keepout ? 'Loads ' + name + ' into ncSender' : v.keepout ? 'The job goes into the ATC / keep-out zone with this zero' :
-        v.fails && !state.override[state.active] ? 'Fix the failed checks, or tick “load anyway”' : '';
+      next.disabled = !state.gcodes.length || !!blocked(state.active);
+      next.title = blocked(state.active) || 'Loads ' + name + ' into ncSender';
     }
   }
 
@@ -1277,7 +1355,7 @@
     } else {
       html += '<div class="ac-place-foot"><span class="' + (long ? 'ac-okc' : 'ac-wnc') + '">' + (long ? '✓ Long side along ' + L + ', the machine’s long axis'
         : '⚠ Long side along ' + (L === 'X' ? 'Y' : 'X') + '; turn it to clamp along ' + L) + '</span>' +
-        '<button class="ac-btn ac-small" id="ac-turn" title="Turn the part a quarter turn on the table">↻ Turn 90°</button></div>';
+        '<button class="ac-btn" id="ac-turn" title="Turn the part a quarter turn on the table">↻ Turn 90°</button></div>';
     }
     return html + '</div>';
   }
@@ -1285,7 +1363,7 @@
   function panelModel() {
     var best = bestSide();
     var html = state.source ? '<div class="ac-card"><div class="ac-file"><div><b title="' + esc(state.fileName) + '">' + esc(state.fileName) + '</b><span>' + esc(state.fsize || '') + '</span></div>' +
-      '<button class="ac-btn ac-small" id="ac-open2">Open another…</button></div></div>' : '';
+      '<button class="ac-btn" id="ac-open2">Open another…</button></div></div>' : '';
     html += '<div class="ac-card"><h4>Which side faces up?</h4><div class="ac-sidelist">' + SIDES.map(function (s) {
       var h = state.sides[s[0]], on = state.up === s[0];
       var known = h !== undefined, u1 = known ? unreached(s[0], 1) : 1, u2 = known ? unreached(s[0], 2) : 1;
@@ -1362,7 +1440,7 @@
       option('setups', 'X', cfg.setups, 'Two setups, turn over front to back', 'Flip about X; a frame and web hold the part') +
       option('setups', 'Y', cfg.setups, 'Two setups, turn over left to right', 'Flip about Y; a frame and web hold the part') + '</div>' +
       (twoSetups() ? '<div class="ac-fields" style="margin-top:8px">' + field('split', 'Setup 1 depth (0 = auto)', 0.5,
-        'Depth below the part top where setup 1 stops and setup 2 takes over') + field('frame', 'Frame width (mm)', 1) + field('web', 'Web (mm)', 0.1) + '</div>' : '') +
+        'Depth below the part top where setup 1 stops and setup 2 takes over') + field('frame', 'Frame width (mm)', 1, '', 1) + field('web', 'Web (mm)', 0.1) + '</div>' : '') +
       '</div>';
   }
 
@@ -1391,7 +1469,7 @@
       }).join('') + '</div><div class="ac-hint" style="margin:0">Cutting ' + fmtTime(cutting) + ' · tool changes and moves between them ' + fmtTime(Math.max(0, total - cutting)) + '</div></div>';
     var n = 0;
     var list = '<div class="ac-card"><h4>Sequence</h4><ol class="ac-seq">' + items.map(function (it) {
-      var key = it.key, off = !!it.off, always = key === 'pocket' || key === 'profile';
+      var key = it.key, off = !!it.off, always = key === 'pocket' || key === 'profile' || key === 'free';
       var choose = key === 'face' ? tools.filter(function (t) { return t.kind === 'face' || t.kind === 'flat'; })
         : always || key === 'rest' ? tools.filter(function (t) { return t.kind === 'flat'; })
         : key === 'engrave' ? tools.filter(function (t) { return t.kind === 'spot'; }) : null;
@@ -1399,7 +1477,7 @@
       var toolHtml;
       if (choose && !off) {
         var cur = it.ops[0].tool;
-        toolHtml = '<select data-optool="' + tkey + '" title="Tool for this step' + (always ? ' (Pocket and Cut around use the same tool)' : '') + '"><option value="">Auto · T' + cur.number + ' ' + esc(shortTool(cur.label)) + '</option>' +
+        toolHtml = '<select data-optool="' + tkey + '" title="Tool for this step' + (always ? ' (Pocket, Cut around and Cut free use the same tool)' : '') + '"><option value="">Auto · T' + cur.number + ' ' + esc(shortTool(cur.label)) + '</option>' +
           choose.map(function (t) {
             return '<option value="' + t.number + '"' + (Number(cfg.opTools[tkey]) === t.number ? ' selected' : '') + '>T' + t.number + ' ' + esc(t.name || t.kind) + ' Ø' + t.diameter + '</option>';
           }).join('') + '</select>';
@@ -1435,7 +1513,7 @@
     if (cfg.setups !== '1' || plans.length > 1) return ''; // two setups always cut a moat and keep the frame
     var p = plans[0], n = p && p.tabs ? p.tabs.length : 0, through = cfg.skin <= 0;
     var cutting = p ? p.cutAround : cfg.outside === 'cut';
-    var slot = Math.ceil(Math.max.apply(null, camTools().filter(function (t) { return t.kind === 'flat'; }).map(function (t) { return t.diameter; }).concat([0])) + 1);
+    var slot = AutoCAM.slotWidth(Math.max.apply(null, camTools().filter(function (t) { return t.kind === 'flat'; }).map(function (t) { return t.diameter; }).concat([0])));
     return '<div class="ac-card"><h4>Cut out</h4><div class="ac-opts">' +
       option('bottom', 'through', through ? 'through' : 'skin', 'Cut right through', 'Goes ' + fmt(Math.max(0.2, -cfg.skin)) + ' mm into the spoilboard so the part comes out of the stock. Put a spoilboard under it.') +
       option('bottom', 'skin', through ? 'through' : 'skin', 'Leave a thin skin', 'Stops ' + fmt(through ? 1 : cfg.skin) + ' mm above the bottom, so the part stays in the stock; break it out and sand it.') +
@@ -1444,8 +1522,8 @@
       option('outside', 'cut', cfg.outside, 'Cut around', 'A slot one cutter wide follows the outline, like a profile cut. The rest of the stock stays as scrap. Fastest with a big margin.') +
       option('outside', 'clear', cfg.outside, 'Clear all the stock', 'Mills away everything outside the part, down to the bottom.') + '</div>' +
       (cutting ? '<label class="ac-check"><input type="checkbox" name="tabs"' + (cfg.tabs ? ' checked' : '') + '><span>Holding tabs' +
-        (!through ? ' (only when cutting right through)' : n ? ': ' + n + ' tabs, ' + cfg.tabWidth + ' × ' + cfg.tabHeight + ' mm' : '') + '</span></label>' : '') +
-      (through && !cutting ? '<div class="ac-hint">Nothing holds the part once it is cut free: screw, clamp or tape it down. Tabs need a stock margin wider than ' + slot + ' mm (Stock & zero step) and Cut around.</div>' : '') + '</div>';
+        (!through ? ' (only when cutting right through)' : n ? ': ' + n + ' tab' + (n > 1 ? 's' : '') + ', ' + cfg.tabWidth + ' × ' + cfg.tabHeight + ' mm' : p && cfg.tabs ? ': none fit, the stock margin has to be at least ' + (slot + 2) + ' mm' : '') + '</span></label>' : '') +
+      (through && !cutting ? '<div class="ac-hint">Nothing holds the part once it is cut free: screw, clamp or tape it down. Tabs need a stock margin of at least ' + (slot + 2) + ' mm (Stock & zero step) and Cut around.</div>' : '') + '</div>';
   }
 
   function panelOps() {
@@ -1468,7 +1546,7 @@
         '<td>' + (t.toolId === state.spindleTool ? '<span class="ac-badge ac-used">in spindle</span>' : '') + (!kind ? '<span class="ac-badge">not used</span>' : '') + '</td></tr>';
     });
     var usable = state.ncTools.filter(function (t) { return A.kindOf(t); }).length;
-    return planRows() + outsideCard() + finishCard() + '<div class="ac-card"><h4>Tools for this job <button class="ac-btn ac-small" id="ac-refresh">Refresh</button></h4>' + usedTools() + '</div>' +
+    return planRows() + outsideCard() + finishCard() + '<div class="ac-card"><h4>Tools for this job <button class="ac-btn" id="ac-refresh">Refresh</button></h4>' + usedTools() + '</div>' +
       '<details class="ac-card"' + (state.moreOpen ? ' open' : '') + ' id="ac-more"><summary><h4>Tool table and cutting values</h4></summary>' +
       (state.ncTools.length ? '<div class="ac-scrollx"><table class="ac-tools"><colgroup><col style="width:28px"><col style="width:40px"><col><col style="width:70px"><col style="width:50px">' +
         '<col style="width:70px"><col style="width:62px"><col style="width:80px"><col style="width:80px"><col style="width:84px"></colgroup>' +
@@ -1478,9 +1556,10 @@
       '<div class="ac-hint">' + usable + ' of ' + state.ncTools.length + ' tools usable (flat, surfacing, drill, chamfer / V-bit). ' +
       'Untick a tool to keep the plan from using it. Empty fields are filled in from the tool name and the material; your edits are kept.</div>' +
       '<h4 style="margin-top:14px">Cutting</h4><div class="ac-fields" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">' +
-      field('leave', 'Finish allowance (mm)', 0.05) + field('skin', 'Leave at bottom (mm)', 0.1, 'Material left under the part. 0 cuts to the bottom; negative cuts into the spoilboard to go through.', -3) + field('safeZ', 'Safe Z above stock (mm)', 1) +
-      field('rampAngle', 'Ramp angle (°)', 0.5) + field('maxRpm', 'Spindle max RPM', 100) + field('minRpm', 'Spindle min RPM', 100) +
-      field('maxFeed', 'Max feed (mm/min)', 50) + field('tabWidth', 'Tab width (mm)', 1) + field('tabHeight', 'Tab height (mm)', 0.5) +
+      field('leave', 'Finish allowance (mm)', 0.05) + field('skin', 'Leave at bottom (mm)', 0.1, 'Material left under the part. 0 cuts to the bottom; negative cuts into the spoilboard to go through.', -3) + field('drillPast', 'Drill past the bottom (mm)', 0.5, 'How far a drill may go into the spoilboard to finish a through hole. 0: not at all; such holes are milled, or left with a cone at the bottom.') +
+      field('safeZ', 'Safe Z above stock (mm)', 1, '', 1) +
+      field('rampAngle', 'Ramp angle (°)', 0.5, '', 0.5) + field('maxRpm', 'Spindle max RPM', 100, '', 100) + field('minRpm', 'Spindle min RPM', 100) +
+      field('maxFeed', 'Max feed (mm/min)', 50, '', 10) + field('tabWidth', 'Tab width (mm)', 1, '', 0.5) + field('tabHeight', 'Tab height (mm)', 0.5, '', 0.2) +
       field('slopeStep', 'Slope finishing step (mm)', 0.1, 'Contour spacing on sloped or curved walls. Smaller is smoother but longer; 0 turns it off.') + '</div></details>';
   }
 
@@ -1747,14 +1826,15 @@
     // Travel with this zero
     if (!ms.homed) rows.push(['wn', 'Not homed: home the machine so the soft limits can be checked']);
     else if (u && u.mn) {
-      var over = [];
+      var over = [], blind = [];
       ['X', 'Y', 'Z'].forEach(function (ax, a) {
-        var r = axisRange(a); if (!r) return;
+        var r = axisRange(a); if (!r) { blind.push(ax); return; }
         var lo = zero[a] + u.mn[a], hi = zero[a] + u.mx[a];
         if (lo < r[0] - 0.5) over.push(ax + ' goes to ' + fmt(lo) + ', ' + fmt(r[0] - lo) + ' mm past the ' + ax + '− limit (' + fmt(r[0]) + ')');
         if (hi > r[1] + 0.5) over.push(ax + ' goes to ' + fmt(hi) + ', ' + fmt(hi - r[1]) + ' mm past the ' + ax + '+ limit (' + fmt(r[1]) + ')');
       });
       if (over.length) over.forEach(function (t) { rows.push(['fail', 'With this zero the job hits a limit: ' + t + (t[0] === 'Z' ? ' (with the tool in the spindle now)' : '')]); });
+      else if (blind.length) rows.push(['wn', 'The machine travel in ' + blind.join(', ') + ' could not be read, so this zero is not checked against it']);
       else rows.push(['ok', 'With this zero the whole job stays inside the machine travel' + (state.fw.softLimits === 1 ? ' and soft limits' : '')]);
     }
     var ko = keepoutHits(i);
@@ -1855,7 +1935,7 @@
 
   /** Checks against ncSender itself: the tool table right now, the machine's limits and travel. */
   async function machineChecks(i) {
-    var p = state.plans[i], out = { tools: [], limits: [], travel: [], span: '' };
+    var p = state.plans[i], out = { tools: [], limits: [], travel: [], span: '', unread: [], noTravel: [] };
     var now = [];
     try { now = await getJson('/api/tools/active'); } catch (e) { out.tools.push('Could not read the tool table from ncSender.'); }
     var seen = {}, fw = state.fw || {};
@@ -1867,6 +1947,8 @@
         if (!cur || !(cur.diameter > 0)) out.tools.push('T' + t.number + ' (' + t.label + ') is not in ncSender’s tool table any more');
         else if (Math.abs(cur.diameter - t.diameter) > 0.01) out.tools.push('T' + t.number + ' is Ø' + cur.diameter + ' in ncSender now; the program was made for Ø' + t.diameter);
       }
+      if (op === p.ops[0]) out.unread = [['maxRpm', 'spindle speed ($30)'], ['rateX', 'X feed ($110)'], ['rateY', 'Y feed ($111)'], ['rateZ', 'Z feed ($112)']]
+        .filter(function (k) { return !(fw[k[0]] > 0); }).map(function (k) { return k[1]; });
       if (fw.maxRpm > 0 && c.rpm > fw.maxRpm + 0.5) out.limits.push(op.name + ': S' + c.rpm + ' is above the spindle maximum ($30 = ' + fw.maxRpm + ')');
       if (fw.minRpm > 0 && c.rpm < fw.minRpm - 0.5) out.limits.push(op.name + ': S' + c.rpm + ' is below the spindle minimum ($31 = ' + fw.minRpm + ')');
       var xy = Math.min(fw.rateX > 0 ? fw.rateX : Infinity, fw.rateY > 0 ? fw.rateY : Infinity);
@@ -1884,6 +1966,7 @@
     out.span = spans.map(function (v) { return fmt(v); }).join(' × ') + ' mm';
     out.mn = mn; out.mx = mx;
     ['X', 'Y', 'Z'].forEach(function (ax, a) {
+      if (!(travel[a] > 0)) out.noTravel.push(ax);
       if (travel[a] > 0 && spans[a] > travel[a]) out.travel.push(ax + ' moves span ' + fmt(spans[a]) + ' mm but the machine travels ' + fmt(travel[a]) + ' mm ($13' + a + ')');
     });
     return out;
@@ -1897,6 +1980,7 @@
     var c = sim.checks, rows = [];
     function row(level, title, items) { rows.push({ level: level, title: title, items: items || [] }); }
     function f2(v) { return (Math.round(v * 100) / 100).toString(); }
+    (p.problems || []).forEach(function (t) { row('fail', t); });
     var gouged = c.gougeMax > 0.05;
     row(gouged ? 'fail' : 'pass', gouged ? 'Cuts into the part: up to ' + f2(c.gougeMax) + ' mm deep over ' + Math.round(c.gougeArea) + ' mm² (red)' : 'Never cuts into the part',
       c.gouges.map(function (g) { return g.op + ' (' + g.tool + '), ' + f2(g.depth) + ' mm at ' + g.at; }));
@@ -1904,6 +1988,9 @@
       c.rapids.map(function (g) { return g.op + ' (' + g.tool + '), ' + f2(g.depth) + ' mm into stock at ' + g.at; }));
     row(c.flute.length ? 'fail' : 'pass', c.flute.length ? 'Cuts deeper than the flutes in ' + c.flute.length + ' place' + (c.flute.length > 1 ? 's' : '') : 'Every cut is within the flute length',
       c.flute.map(function (g) { return g.op + ' (' + g.tool + '): ' + f2(g.depth) + ' mm of stock on a ' + g.flute + ' mm flute at ' + g.at; }));
+    var low = c.table || [];
+    row(low.length ? 'fail' : 'pass', low.length ? 'Cuts into the table: up to ' + f2(Math.max.apply(null, low.map(function (g) { return g.depth; }))) + ' mm below the stock' : 'Never cuts deeper into the table than you set',
+      low.map(function (g) { return g.op + ' (' + g.tool + '), ' + f2(g.depth) + ' mm below the stock at ' + g.at; }));
     row(c.plunges.length ? 'warn' : 'pass', c.plunges.length ? c.plunges.length + ' straight plunge' + (c.plunges.length > 1 ? 's' : '') + ' into solid material' : 'No straight plunges into solid material',
       c.plunges.map(function (g) { return g.op + ' (' + g.tool + '), ' + f2(g.depth) + ' mm at ' + g.at; }));
     // Areas under 0.5 mm² are the simulation grid's own resolution, not material left behind.
@@ -1915,8 +2002,12 @@
         return f2(a.area) + ' mm², up to ' + f2(a.high) + ' mm high, around ' + a.at.replace(/ Z-?[\d.]+$/, '');
       }));
     row(u.tools.length ? 'fail' : 'pass', u.tools.length ? 'Tools changed in ncSender' : 'Tools match ncSender’s tool table', u.tools);
-    row(u.limits.length ? 'warn' : 'pass', u.limits.length ? 'Speeds or feeds outside the machine limits' : 'Speeds and feeds within the machine limits', u.limits);
-    row(u.travel.length ? 'fail' : 'pass', u.travel.length ? 'Does not fit the machine travel' : 'Fits the machine travel (' + u.span + ')', u.travel);
+    var ask = ': connect the machine in ncSender so AutoCAM can read it';
+    row(u.limits.length || u.unread.length ? 'warn' : 'pass', u.limits.length ? 'Speeds or feeds outside the machine limits'
+      : u.unread.length ? 'Speeds and feeds not checked' + (u.unread.length < 4 ? ' against the ' + u.unread.join(', ') : '') + ask : 'Speeds and feeds within the machine limits', u.limits);
+    row(u.travel.length ? 'fail' : u.noTravel.length ? 'warn' : 'pass', u.travel.length ? 'Does not fit the machine travel'
+      : u.noTravel.length ? 'Not checked against the machine travel in ' + u.noTravel.join(', ') + ' (the job needs ' + u.span + ')' + ask : 'Fits the machine travel (' + u.span + ')', u.travel);
+    if (!state.zonesRead) row('warn', 'Keep-out zones not checked: ncSender’s settings could not be read', []);
     if ((state.keepout || []).length) {
       var ko = keepoutHits(i), zn = state.keepout.map(function (z) { return z.name || 'keep-out zone'; }).join(', ');
       if (!ko) row('warn', 'Not checked against the ' + zn + ': connect the machine so AutoCAM can read the G54 zero', []);
@@ -2028,6 +2119,8 @@
   var panel = $('ac-panel');
   panel.addEventListener('click', function (e) {
     if (e.target.closest('#ac-open2')) { $('ac-file').click(); return; }
+    // Kept at the click: the panel may be drawn again before the browser says that it has opened.
+    if (e.target.closest('#ac-more > summary')) { state.moreOpen = !$('ac-more').open; return; }
     var mat = e.target.closest('[data-material]');
     if (mat) { cfg.material = mat.dataset.material; tintPart(); changed(); return; }
     var org = e.target.closest('[data-origin]');
@@ -2035,13 +2128,14 @@
     var side = e.target.closest('[data-up]');
     if (side) { state.picked = true; setUp(side.dataset.up); return; }
     if (e.target.closest('#ac-turn')) { turnOnTable(); return; }
-    if (e.target.id === 'ac-refresh') readTools().then(renderAll);
+    if (e.target.id === 'ac-refresh') watchTools(true);
   });
   panel.addEventListener('change', function (e) {
     var el = e.target;
     if (el.dataset.cfg) {
       var v = parseFloat(el.value);
       if (isNaN(v)) { el.value = cfg[el.dataset.cfg]; return; }
+      if (el.min !== '') v = Math.max(Number(el.min), v);
       cfg[el.dataset.cfg] = v;
     } else if (el.dataset.cfgSelect) {
       cfg[el.dataset.cfgSelect] = el.value;
@@ -2053,6 +2147,7 @@
       cfg.opsOff[el.dataset.opoff] = !el.checked;
     } else if (el.name === 'origin' || el.name === 'setups') {
       cfg[el.name] = el.value;
+      if (el.name === 'setups') cfg.autoSetups = false;
     } else if (el.name === 'bottom') {
       cfg.skin = el.value === 'through' ? (cfg.skin <= 0 ? cfg.skin : -0.2) : (cfg.skin > 0 ? cfg.skin : 1);
     } else if (el.name === 'outside') {
@@ -2080,7 +2175,6 @@
     } else return;
     changed();
   });
-  panel.addEventListener('toggle', function (e) { if (e.target.id === 'ac-more') state.moreOpen = e.target.open; }, true);
   $('ac-segs').addEventListener('click', function (e) { e.stopPropagation(); });
 
   (async function init() {
@@ -2099,7 +2193,7 @@
       setStatus('Could not load AutoCAM: ' + e.message);
     }
     await state.machineReady;
-    state.poll = setInterval(function () { if (!ROOT.isConnected) { shutdown(); return; } pollConnection(); watchTools(); }, 5000);
+    state.poll = setInterval(function () { if (!ROOT.isConnected) { shutdown(); return; } pollConnection(); watchTools(); watchMachine(); }, 5000);
     state.livePoll = setInterval(function () { if (ROOT.isConnected) pollLive(); }, 1000);
     renderAll();
   })();

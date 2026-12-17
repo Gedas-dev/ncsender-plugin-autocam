@@ -179,6 +179,13 @@ test('buttons: Close is last in the top bar and every button has the one standar
   assert(/\.ac-btn \{ border:[^}]*padding: 10px 16px; font: inherit; font-size: \.92rem;/.test(style));
   const own = [...style.matchAll(/([^{}]*\.ac-(?:btn|close)[^{}]*)\{([^}]*)\}/g)].filter((m) => !/^\s*(\/\*[\s\S]*\*\/\s*)?#ac-root \.ac-btn\s*$/.test(m[1]) && !/ac-pbtn/.test(m[1]) && !/padding-left: 10px; padding-right: 10px/.test(m[2])); // (on a phone the row of buttons is narrower) own.forEach((m) => assert(!/(^|[;\s])(padding|font-size|min-height|height|width)\s*:/.test(m[2]), m[1].trim()));
 });
+test('release: a push never replaces the files of a version that is already published', () => {
+  const w = require('fs').readFileSync(require('path').join(__dirname, '..', '.github', 'workflows', 'release.yml'), 'utf8');
+  const step = w.slice(w.indexOf('- name: Create or update release'), w.indexOf('- name: Announce on Discord'));
+  const want = [/REBUILD: \$\{\{ github\.event_name == 'workflow_dispatch' && !inputs\.announce \}\}/, /if \[ "\$REBUILD" = "true" \]; then\s+gh release upload "\$TAG" dist\/\* --clobber/];
+  if (!want.every((re) => re.test(step)) || step.split('--clobber').length !== 2) throw new Error('only Run workflow may build a published version again');
+});
+
 test('files: one version everywhere, updates can be found, release notes in ncSender\'s format', () => {
   const read2 = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8'), V = MANIFEST.version, README = read2('README.md'), NOTES = read2('latest_release.md'), REG = JSON.parse(read2('docs/registry-entry.json'));
   assert.strictEqual(MANIFEST.id, 'com.autocam.stepcam'); assert.strictEqual(MANIFEST.repository, 'https://github.com/Gedas-dev/ncsender-plugin-autocam'); assert(README.includes('**Version ' + V + '**')); assert.strictEqual(REG.version, V); assert.strictEqual(REG.id, MANIFEST.id); assert.deepStrictEqual(REG.platforms, MANIFEST.platforms);
